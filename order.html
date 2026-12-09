@@ -1,0 +1,75 @@
+<div id="order-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-md z-[120] hidden flex items-center justify-center p-4 transition-all duration-300 opacity-0">
+    <div id="order-modal-content" class="bg-white/60 dark:bg-[#050505]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.3)] w-full max-w-lg overflow-hidden relative transform scale-95 transition-all duration-300">
+        
+        <div class="flex justify-between items-center p-5 border-b border-gray-300/50 dark:border-white/10">
+            <h2 class="text-2xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest drop-shadow-sm">
+                Place <span class="text-red-600">Order</span>
+            </h2>
+            <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-white/50 dark:bg-white/10 hover:bg-red-100 hover:text-red-600 dark:hover:bg-red-900/40 text-gray-600 dark:text-gray-300 transition-colors flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="p-8">
+            <div class="flex bg-white/50 dark:bg-black/50 rounded-xl p-1 mb-8 border border-white/60 dark:border-white/5 shadow-inner">
+                <button id="btn-pickup" onclick="setOrderType('pickup')" class="flex-1 py-3 text-sm font-black uppercase tracking-wider rounded-lg bg-white dark:bg-gray-800 text-red-600 shadow-md transition-all">
+                    <i class="fa-solid fa-person-walking mr-2"></i> Pickup
+                </button>
+                <button id="btn-delivery" onclick="setOrderType('delivery')" class="flex-1 py-3 text-sm font-black uppercase tracking-wider rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-all">
+                    <i class="fa-solid fa-motorcycle mr-2"></i> Delivery
+                </button>
+            </div>
+
+            <div id="pickup-view" class="flex flex-col items-center text-center animate-fade-in w-full">
+                <div class="w-20 h-20 bg-red-100/80 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center mb-5 text-4xl shadow-sm border border-red-200 dark:border-red-800/50">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h3 class="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-wider mb-2">Self Pickup</h3>
+                <p class="text-sm text-gray-700 dark:text-gray-300 mb-8 font-semibold px-4">Please order directly from our menu for self-pickup at our branch.</p>
+                
+                <button onclick="window.location.href='menu.html'" class="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(220,38,38,0.4)] hover:shadow-[0_0_25px_rgba(220,38,38,0.6)]">
+                    Visit Menu
+                </button>
+            </div>
+
+            <div id="delivery-view" class="hidden flex-col items-center text-center animate-fade-in w-full">
+                <div class="w-20 h-20 bg-red-100/80 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center mb-5 text-4xl shadow-sm border border-red-200 dark:border-red-800/50">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <h3 class="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-wider mb-2">Delivery</h3>
+                <p class="text-sm text-gray-700 dark:text-gray-300 mb-6 font-semibold px-4">Select your location to check delivery availability.</p>
+                
+                <div class="w-full space-y-4 text-left">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-gray-900 dark:text-gray-100 uppercase tracking-wider pl-1">Select City</label>
+                        <select id="city-select" onchange="checkDeliveryStatus()" class="w-full bg-white/90 dark:bg-[#111111]/90 border border-gray-300 dark:border-gray-700 text-black dark:text-white rounded-xl py-3.5 px-4 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all font-bold shadow-sm appearance-none cursor-pointer">
+                            <option value="" disabled selected class="text-gray-500 font-medium">-- Choose City --</option>
+                            <option value="rawalpindi" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">Rawalpindi</option>
+                            <option value="islamabad" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">Islamabad</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-gray-900 dark:text-gray-100 uppercase tracking-wider pl-1">Nearest Area</label>
+                        <select id="area-select" onchange="checkDeliveryStatus()" class="w-full bg-white/90 dark:bg-[#111111]/90 border border-gray-300 dark:border-gray-700 text-black dark:text-white rounded-xl py-3.5 px-4 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all font-bold shadow-sm appearance-none cursor-pointer">
+                            <option value="" disabled selected class="text-gray-500 font-medium">-- Choose Nearest Area --</option>
+                            <option value="commercial" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">Commercial Market</option>
+                            <option value="saddar" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">Saddar</option>
+                            <option value="bahria" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">Bahria Town</option>
+                            <option value="f8" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">F-8 Markaz</option>
+                            <option value="i8" class="bg-white dark:bg-gray-900 text-black dark:text-white font-semibold">I-8 Markaz</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="delivery-action" class="hidden w-full text-center mt-6 border-t border-gray-300/50 dark:border-white/10 pt-6">
+                    <p class="text-base text-green-600 dark:text-green-400 mb-5 font-black flex items-center justify-center gap-2 tracking-wide">
+                        <i class="fa-solid fa-circle-check"></i> LOCATION CONFIRMED
+                    </p>
+                    <button onclick="window.location.href='menu.html'" class="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(220,38,38,0.4)] hover:shadow-[0_0_25px_rgba(220,38,38,0.6)]">
+                        Order From Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

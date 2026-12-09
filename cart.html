@@ -1,0 +1,32 @@
+<!-- Cart Overlay (Background dark aur blur karne ke liye) -->
+<div id="cart-overlay" onclick="closeCartSidebar()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[90] hidden transition-opacity duration-300 opacity-0"></div>
+
+<!-- Cart Sidebar (Glassmorphism Design) -->
+<div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-[400px] bg-white/70 dark:bg-[#050505]/70 backdrop-blur-2xl shadow-[-10px_0_30px_rgba(0,0,0,0.1)] dark:shadow-[-10px_0_30px_rgba(0,0,0,0.5)] z-[100] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-white/50 dark:border-white/10">
+    
+    <!-- Header -->
+    <div class="flex justify-between items-center p-5 border-b border-gray-200/50 dark:border-white/10">
+        <h2 class="text-xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest drop-shadow-sm">
+            Your <span class="text-red-600">Cart</span>
+        </h2>
+        <button onclick="closeCartSidebar()" class="w-8 h-8 rounded-full bg-white/50 dark:bg-white/10 hover:bg-red-100 hover:text-red-600 dark:hover:bg-red-900/40 text-gray-600 dark:text-gray-300 transition-colors flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <!-- JS will inject glassmorphism items here -->
+    </div>
+
+    <!-- Footer (Total Bill & Checkout) -->
+    <div class="p-6 border-t border-gray-200/50 dark:border-white/10 bg-white/40 dark:bg-black/40 backdrop-blur-md">
+        <div class="flex justify-between items-center mb-5">
+            <span class="text-gray-700 dark:text-gray-300 font-bold uppercase tracking-wider text-sm">Total Bill:</span>
+            <span id="cart-total-price" class="text-2xl font-black text-red-600 drop-shadow-sm">Rs. 0</span>
+        </div>
+        <button onclick="window.location.href='checkout.html'" class="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(220,38,38,0.4)] hover:shadow-[0_0_25px_rgba(220,38,38,0.6)]">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>

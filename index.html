@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireBox | Order Best Fast Food</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind_config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,900;1,900&display=swap" rel="stylesheet">
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white dark:bg-black text-gray-900 dark:text-white transition-colors duration-300 font-sans overflow-x-hidden">
+    
+    <!-- Background Glows (Cards in ke oopar se transparent nazar ayenge) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="absolute -top-[10%] -right-[5%] w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full bg-red-500/30 dark:bg-red-800/30 blur-[90px] md:blur-[120px]"></div>
+        <div class="absolute top-[50%] -left-[10%] w-[350px] h-[350px] md:w-[500px] md:h-[500px] rounded-full bg-orange-400/30 dark:bg-orange-700/30 blur-[80px] md:blur-[100px]"></div>     
+    </div>
+
+    <div id="sidebar-container"></div>
+    <div id="order-modal-container"></div>
+    <div id="cart-container"></div>
+
+    <nav class="w-full bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-md dark:shadow-gray-800/50 sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="text-2xl hover:text-firebox transition">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="flex items-center cursor-pointer hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-fire text-firebox text-2xl animate-pulse mr-1"></i>
+                        <h1 onclick="window.location.href='index.html'" class="text-2xl md:text-3xl font-black italic tracking-tighter uppercase">
+                            <span class="text-firebox text-3xl md:text-4xl drop-shadow-sm">F</span>ire<span class="text-firebox text-3xl md:text-4xl drop-shadow-sm">B</span>ox
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-8 font-semibold tracking-wider text-sm uppercase">
+                    <a href="menu.html" class="hover:text-firebox transition">Menu</a>
+                    <a href="menu.html#menu-deals" class="hover:text-firebox transition text-firebox">Deals</a>
+                    <a href="#" class="hover:text-firebox transition">Contact Us</a>
+                    <a href="javascript:void(0);" onclick="openOrderModal()" class="hover:text-firebox transition">Order</a>
+                </div>
+
+                <div class="flex items-center gap-5 md:gap-6">
+                    <button id="theme-toggle" class="text-xl w-10 h-10 rounded-full bg-white/50 dark:bg-white/10 hover:bg-white/80 dark:hover:bg-white/20 border border-gray-200 dark:border-white/10 transition flex items-center justify-center">
+                        <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    </button>
+                    <div onclick="openCartSidebar()" class="relative cursor-pointer hover:text-firebox transition text-xl">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-badge" class="absolute -top-2 -right-3 bg-firebox text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </div>
+                    <button onclick="window.location.href='login.html'" class="hidden sm:block bg-firebox hover:bg-red-700 text-white px-6 py-2.5 rounded-md font-bold tracking-widest uppercase transition-colors shadow-lg shadow-red-600/30">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative w-full h-[70vh] md:h-[80vh] overflow-hidden bg-gray-900 rounded-b-[3rem] shadow-2xl">
+        <div id="hero-slider-track" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar relative z-0 transition-transform duration-1000 ease-in-out">
+            <div class="hero-slide snap-center shrink-0 relative w-full max-w-full h-full flex items-center overflow-hidden">
+                <img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="absolute inset-0 w-full h-full object-cover object-right z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent z-[5]"></div>
+                <div class="relative z-10 text-left px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white italic uppercase tracking-widest mb-3 md:mb-6 leading-tight break-words">
+                        Taste The <span class="text-red-500">Fire</span>
+                    </h1>
+                    <p class="text-sm sm:text-base md:text-xl lg:text-2xl text-gray-200 font-medium mb-6 md:mb-8 w-full max-w-[90%] sm:max-w-sm md:max-w-2xl leading-relaxed">
+                        The most premium and spicy burgers in town. Satisfy your cravings!
+                    </p>
+                    <div class="flex flex-wrap gap-3 sm:gap-4">
+                        <button onclick="openOrderModal()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest transition-transform hover:scale-105 shadow-lg shadow-red-600/40">
+                            Order Now
+                        </button>
+                        <button onclick="window.location.href='menu.html'" class="bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white hover:text-black px-6 py-3 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest transition-all duration-300">
+                            View Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide snap-center shrink-0 relative w-full max-w-full h-full flex items-center overflow-hidden">
+                <img src="https://images.pexels.com/photos/60616/fried-chicken-chicken-fried-crunchy-60616.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="absolute inset-0 w-full h-full object-cover object-center z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent z-[5]"></div>
+                <div class="relative z-10 text-left px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white italic uppercase tracking-widest mb-3 md:mb-6 leading-tight break-words">
+                        Crispy <span class="text-yellow-500">Chicken</span>
+                    </h1>
+                    <p class="text-sm sm:text-base md:text-xl lg:text-2xl text-gray-200 font-medium mb-6 md:mb-8 w-full max-w-[90%] sm:max-w-sm md:max-w-2xl leading-relaxed">
+                        Golden, crunchy, and packed with flavor. The best fried chicken in town.
+                    </p>
+                    <div class="flex flex-wrap gap-3 sm:gap-4">
+                        <button onclick="openOrderModal()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-3 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest transition-transform hover:scale-105 shadow-lg shadow-yellow-500/40">
+                            Order Now
+                        </button>
+                        <button onclick="window.location.href='menu.html'"  class="bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white hover:text-black px-6 py-3 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest transition-all duration-300">
+                            View Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide snap-center shrink-0 relative w-full max-w-full h-full flex items-center overflow-hidden">
+                <img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="absolute inset-0 w-full h-full object-cover object-center z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent z-[5]"></div>
+                <div class="relative z-10 text-left px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto w-full">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white italic uppercase tracking-widest mb-3 md:mb-6 leading-tight break-words">
+                        Midnight <span class="text-red-500">Deals</span>
+                    </h1>
+                    <p class="text-sm sm:text-base md:text-xl lg:text-2xl text-gray-200 font-medium mb-6 md:mb-8 w-full max-w-[90%] sm:max-w-sm md:max-w-2xl leading-relaxed">
+                        Craving something late? Grab our exclusive midnight offers now.
+                    </p>
+                    <div class="flex flex-wrap gap-3 sm:gap-4">
+                        <button onclick="window.location.href='menu.html#menu-deals'" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest transition-transform hover:scale-105 shadow-lg shadow-red-600/40">
+                            Explore Deals
+                        </button>
+                        <button onclick="window.location.href='menu.html'" class="bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white hover:text-black px-6 py-3 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest transition-all duration-300">
+                            View Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex items-center gap-3 z-20">
+            <button class="slider-dot w-8 h-2.5 rounded-full bg-red-600 transition-all duration-500"></button>
+            <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-500"></button>
+            <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-500"></button>
+        </div>
+    </section>
+
+    <!-- EXPLORE MENU (Glassmorphism) -->
+    <section class="w-full py-16 mt-8 md:mt-12 bg-transparent transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-2xl md:text-4xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest drop-shadow-sm transition-colors duration-300">
+                    Explore <span class="text-firebox">Menu</span>
+                </h2>
+                <button onclick="window.location.href='menu.html'" class="bg-white/20 dark:bg-black/20 backdrop-blur-md border border-firebox/50 text-firebox hover:bg-firebox hover:text-white px-5 py-2 md:px-8 md:py-3 rounded text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg">
+                    View All
+                </button>
+            </div> 
+
+            <div class="relative w-full group/slider">
+                <button onclick="document.getElementById('explore-slider').scrollBy({left: -250, behavior: 'smooth'})" 
+                        class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-full items-center justify-center text-gray-600 dark:text-gray-300 hover:text-firebox shadow-xl transition-all duration-300 opacity-0 group-hover/slider:opacity-100">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+
+                <div id="explore-slider" class="flex overflow-x-auto gap-6 md:gap-8 pb-8 hide-scrollbar snap-x scroll-smooth">
+                    
+                    <!-- Glassmorphism Cards -->
+                    <a href="menu.html#menu-deals" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.unsplash.com/photo-1610440042657-612c34d95e9f?q=80&w=300&auto=format&fit=crop" alt="Deals" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Deals</span>
+                    </a>
+
+                    <a href="menu.html#menu-share-boxes" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?q=80&w=300&auto=format&fit=crop" alt="Share Boxes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Share Boxes</span>
+                    </a>
+
+                    <a href="menu.html#menu-snacks" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=300&auto=format&fit=crop" alt="Snacks" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Snacks</span>
+                    </a>
+
+                    <a href="menu.html#menu-burgers" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=300&auto=format&fit=crop" alt="Burgers" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Burgers</span>
+                    </a>
+
+                    <a href="menu.html#menu-beverages" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a?q=80&w=300&auto=format&fit=crop" alt="Beverages" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Beverages</span>
+                    </a>
+
+                    <a href="menu.html#menu-dips" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Dips" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100"> 
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Dips</span>
+                    </a>
+                    
+                    <a href="menu.html#menu-sweets" class="flex flex-col items-center gap-4 cursor-pointer flex-shrink-0 snap-start group">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-lg rounded-bl-lg overflow-hidden bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] transition-all duration-300 group-hover:-translate-y-2 group-hover:border-firebox/50 group-hover:shadow-firebox/30">
+                            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=300&auto=format&fit=crop" alt="Sweets" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100"> 
+                        </div>
+                        <span class="text-sm md:text-lg font-bold tracking-widest uppercase text-gray-700 dark:text-gray-300 group-hover:text-firebox transition-colors">Sweets</span>
+                    </a>
+
+                    <button onclick="document.getElementById('explore-slider').scrollBy({left: 250, behavior: 'smooth'})" 
+                            class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-full items-center justify-center text-gray-600 dark:text-gray-300 hover:text-firebox shadow-xl transition-all duration-300 opacity-0 group-hover/slider:opacity-100">
+                        <i class="fa-solid fa-chevron-right text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section class="w-full py-16 bg-transparent transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 flex justify-between items-end">
+                <div>
+                    <h2 class="text-2xl md:text-4xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest drop-shadow-sm transition-colors duration-300">
+                        Best  <span class="text-firebox">Sellers</span>
+                    </h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm md:text-base mt-2 font-semibold">Our most Special Deals !</p>   
+                </div>
+            </div>
+            <div class="relative group mt-4">
+                <button id="slide-left" class="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:text-firebox shadow-xl flex items-center justify-center hidden md:flex transition-all duration-300 opacity-0 group-hover:opacity-100 cursor-pointer">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <div id="slider-container" class="flex overflow-x-auto gap-6 pb-8 hide-scrollbar snap-x scroll-smooth"></div>
+                <button id="slide-right" class="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:text-firebox shadow-xl flex items-center justify-center hidden md:flex transition-all duration-300 opacity-0 group-hover:opacity-100 cursor-pointer">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </div> 
+        </div>
+    </section>
+
+    <!-- TOP DEALS -->
+    <section class="w-full py-16 bg-transparent transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 flex justify-between items-end">
+                <div>
+                    <h2 class="text-2xl md:text-4xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest drop-shadow-sm transition-colors duration-300">
+                        Top <span class="text-firebox">Deals</span>
+                    </h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm md:text-base mt-2 font-semibold">Eat more, spend less! Best combo offers.</p>
+                </div>
+            </div>
+            <div class="relative group mt-4">
+                <button id="slide-left-deals" class="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:text-firebox shadow-xl flex items-center justify-center hidden md:flex transition-all duration-300 opacity-0 group-hover:opacity-100 cursor-pointer">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <div id="slider-container-deals" class="flex overflow-x-auto gap-6 pb-8 hide-scrollbar snap-x scroll-smooth"></div>
+                <button id="slide-right-deals" class="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/50 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:text-firebox shadow-xl flex items-center justify-center hidden md:flex transition-all duration-300 opacity-0 group-hover:opacity-100 cursor-pointer">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-white/10 dark:bg-black/10 backdrop-blur-lg border-t border-gray-200 dark:border-white/10 transition-colors duration-300 pt-16 pb-8 mt-16 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <h2 class="text-3xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest mb-4 transition-colors duration-300">
+                        Fire<span class="text-red-600">Box</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-6 leading-relaxed">
+                        Best burgers and crispy fried chicken in town. Craving something spicy? We've got you covered 24/7.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/50 dark:bg-white/10 border border-white/30 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 transition-all duration-300 shadow-md">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/50 dark:bg-white/10 border border-white/30 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 transition-all duration-300 shadow-md">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/50 dark:bg-white/10 border border-white/30 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 transition-all duration-300 shadow-md">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 dark:text-white uppercase mb-6 tracking-wide transition-colors duration-300">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Explore Menu</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Top Sellers</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Family Deals</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Midnight Offers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 dark:text-white uppercase mb-6 tracking-wide transition-colors duration-300">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Terms & Conditions</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Refund Policy</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-300 hover:text-red-600 text-sm font-medium transition-colors"><i class="fa-solid fa-angle-right text-xs mr-2"></i>Delivery Info</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 dark:text-white uppercase mb-6 tracking-wide transition-colors duration-300">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 group">
+                            <i class="fa-solid fa-location-dot mt-1 text-red-600 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">Food Street, Block A, Main Boulevard.</span>
+                        </li>
+                        <li class="flex items-center gap-3 group">
+                            <i class="fa-solid fa-phone text-red-600 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-gray-600 dark:text-gray-300 text-sm">UAN: 111-FIRE-BOX</span>
+                        </li>
+                        <li class="flex items-center gap-3 group">
+                            <i class="fa-solid fa-envelope text-red-600 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-gray-600 dark:text-gray-300 text-sm">order@firebox.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-300 dark:border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                    &copy; 2026 FireBox. All rights reserved.
+                </p>
+                <p class="text-sm text-gray-600 dark:text-gray-400 font-medium flex items-center gap-1">
+                    Made with <i class="fa-solid fa-heart text-red-600"></i> by developers
+                </p>
+            </div>
+        </div>
+    </footer>  
+
+    <!-- PRODUCT MODAL (Glassmorphism) -->
+    <div id="product-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/50 backdrop-blur-md p-4 md:p-6 transition-opacity duration-300">
+        
+        <div class="bg-white/70 dark:bg-black/60 backdrop-blur-2xl w-full max-w-5xl md:min-h-[500px] rounded-3xl shadow-[0_10px_50px_rgba(0,0,0,0.5)] flex flex-col md:flex-row relative max-h-[95vh] overflow-y-auto md:overflow-hidden border border-white/50 dark:border-white/10 hide-scrollbar">
+            
+            <button id="close-modal-btn" class="absolute top-4 right-4 z-[110] w-10 h-10 bg-white/50 dark:bg-black/50 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-gray-800 dark:text-gray-200 hover:bg-red-600 hover:text-white transition-colors shadow-lg">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- LEFT COLUMN (Transparent to show glass) -->
+            <div class="w-full md:w-1/2 bg-transparent flex flex-col">
+                <div class="w-full h-56 md:h-[55%] md:min-h-[280px] relative shrink-0">
+                    <img id="modal-img" src="" class="absolute inset-0 w-full h-full object-cover">
+                    <!-- Gradient fading into the glass background -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#f0f0f0]/90 dark:from-[#151515]/90 to-transparent bottom-0 h-20 top-auto"></div>
+                </div>
+                
+                <div class="p-6 md:p-8 flex flex-col flex-grow">
+                    <h2 id="modal-title" class="text-3xl md:text-4xl font-black italic uppercase text-gray-900 dark:text-white tracking-widest mb-2 drop-shadow-md"></h2>
+                    <p id="modal-price" class="text-red-600 font-black text-2xl mb-4 drop-shadow-sm"></p>
+                    <p id="modal-desc" class="text-gray-700 dark:text-gray-300 text-sm md:text-base font-medium leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (Transparent to show glass) -->
+            <div class="w-full md:w-1/2 flex flex-col md:max-h-[95vh] md:overflow-y-auto bg-transparent relative hide-scrollbar border-l border-white/20 dark:border-white/5">
+                
+                <div class="p-6 md:p-8 space-y-8 flex-grow">
+                    
+                    <div>
+                        <h3 id="modal-base-heading" class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-wide mb-4 drop-shadow-sm">Your Base Item</h3>
+                        <label class="flex items-center justify-between p-4 border border-white/40 dark:border-white/10 rounded-xl cursor-pointer hover:border-red-500 transition-colors bg-white/40 dark:bg-black/40 backdrop-blur-md shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="base_item" checked class="w-5 h-5 accent-red-600 cursor-pointer">
+                                <span id="modal-base-item" class="text-gray-800 dark:text-gray-200 font-bold text-sm">Burger Only</span>
+                            </div>
+                            <span class="text-gray-600 dark:text-gray-400 font-semibold text-sm">Included</span>
+                        </label>
+                    </div>
+
+                    <div id="modal-addons-section" style="display: none;">
+                        <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-wide mb-4 drop-shadow-sm">Add-Ons</h3>
+                        <div id="modal-addons-container" class="space-y-3"></div>
+                    </div>
+
+                    <div id="modal-drinks-section">
+                        <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase tracking-wide mb-4 drop-shadow-sm">Drinks</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-3 p-3 border border-white/40 dark:border-white/10 rounded-xl cursor-pointer hover:border-red-500 transition-colors bg-white/40 dark:bg-black/40 backdrop-blur-md shadow-sm">
+                                <input type="radio" name="drink_choice" class="w-4 h-4 accent-red-600 cursor-pointer" data-price="150">
+                                <span class="text-gray-800 dark:text-gray-200 text-sm font-bold">Coca Cola <span class="text-xs text-red-600 font-black ml-1">+ Rs.150</span></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-white/40 dark:border-white/10 rounded-xl cursor-pointer hover:border-red-500 transition-colors bg-white/40 dark:bg-black/40 backdrop-blur-md shadow-sm">
+                                <input type="radio" name="drink_choice" class="w-4 h-4 accent-red-600 cursor-pointer" data-price="150">
+                                <span class="text-gray-800 dark:text-gray-200 text-sm font-bold">Sprite <span class="text-xs text-red-600 font-black ml-1">+ Rs.150</span></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-white/40 dark:border-white/10 rounded-xl cursor-pointer hover:border-red-500 transition-colors bg-white/40 dark:bg-black/40 backdrop-blur-md shadow-sm">
+                                <input type="radio" name="drink_choice" class="w-4 h-4 accent-red-600 cursor-pointer" data-price="150">
+                                <span class="text-gray-800 dark:text-gray-200 text-sm font-bold">Fanta <span class="text-xs text-red-600 font-black ml-1">+ Rs.150</span></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-white/40 dark:border-white/10 rounded-xl cursor-pointer hover:border-red-500 transition-colors bg-white/40 dark:bg-black/40 backdrop-blur-md shadow-sm">
+                                <input type="radio" name="drink_choice" checked class="w-4 h-4 accent-red-600 cursor-pointer" data-price="0">
+                                <span class="text-gray-800 dark:text-gray-200 text-sm font-bold">No Drink</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="sticky bottom-0 bg-white/50 dark:bg-black/50 backdrop-blur-xl p-6 md:p-8 border-t border-white/30 dark:border-white/10 flex flex-col sm:flex-row items-center gap-4 z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.1)]">
+                    
+                    <div class="flex items-center justify-between w-28 md:w-32 bg-white/60 dark:bg-white/10 backdrop-blur-md rounded-full p-1 border border-white/50 dark:border-white/20 shadow-inner">
+                        <button id="qty-minus" class="w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-gray-800 dark:text-gray-200 hover:bg-white/80 dark:hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-minus text-xs md:text-sm"></i>
+                        </button>
+                        <span id="qty-text" class="text-gray-900 dark:text-white font-black px-1 text-sm md:text-base">1</span>
+                        <button id="qty-plus" class="w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-gray-800 dark:text-gray-200 hover:bg-white/80 dark:hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-plus text-xs md:text-sm"></i>
+                        </button>
+                    </div>
+
+                    <button id="add-to-cart-btn" class="flex-1 w-full bg-red-600 hover:bg-red-700 text-white rounded-full py-4 px-6 font-black uppercase tracking-widest transition-transform hover:scale-[1.02] shadow-[0_5px_20px_rgba(220,38,38,0.5)] flex justify-between items-center border border-red-500/50">
+                        <span>Add To Cart</span>
+                        <span id="modal-btn-price" class="bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full text-sm border border-black/10"></span>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
