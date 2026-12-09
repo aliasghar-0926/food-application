@@ -19,4 +19,4 @@ FIREBOX is a fully functional web application designed to streamline restaurant 
 ## 💻 How to Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com/aliasghar-0926/firebox.git
+   git clone https://github.com/aliasghar-0926/food-application
